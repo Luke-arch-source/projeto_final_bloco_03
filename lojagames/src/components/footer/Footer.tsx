@@ -1,33 +1,44 @@
-import { FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from '@phosphor-icons/react'
+import { Envelope, GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
 
 function Footer() {
+  return (
+    <footer className="bg-purple-700 text-white py-4 mt-8">
+      <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+        {/* Texto principal */}
+        <p className="text-sm">
+          &copy; {new Date().getFullYear()} Loja de Games. Todos os direitos reservados.
+        </p>
 
-    let data = new Date().getFullYear()
+        {/* Links sociais */}
+        <div className="flex gap-4">
+          <a
+            href="https://github.com/seuusuario"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-gray-200 transition-colors"
+          >
+            <GithubLogo size={22} weight="bold" />
+          </a>
 
-    return (
-        <>
-            <div className="flex justify-center bg-indigo-900 text-white">
-                <div className="container flex flex-col items-center py-4">
-                    <p className='text-xl font-bold'>
-                            LOJA GAMES TRON | Copyright: {data}
-                        </p>
-                    <p className='text-lg'>Acesse nossas redes sociais</p>
-                    <div className='flex gap-2'>
-                        <a href="https://www.linkedin.com/school/generationbrasil" target="_blank">
-                            <LinkedinLogoIcon size={48} weight='bold' />
-                        </a>
-                        <a href="https://www.instagram.com/generationbrasil" target="_blank">
-                            <InstagramLogoIcon size={48} weight='bold' />
-                        </a>
-                        <a href="https://www.facebook.com/generationbrasil" target="_blank">
-                            <FacebookLogoIcon size={48} weight='bold' />
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+          <a
+            href="https://linkedin.com/in/seuusuario"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-gray-200 transition-colors"
+          >
+            <LinkedinLogo size={22} weight="bold" />
+          </a>
+
+          <a
+            href="mailto:seuemail@exemplo.com"
+            className="hover:text-gray-200 transition-colors"
+          >
+            <Envelope size={22} weight="bold" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
 }
 
 export default Footer
-

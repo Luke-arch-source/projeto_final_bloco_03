@@ -1,39 +1,40 @@
+import { Link } from "react-router-dom";
+import { House, Tag, GameController } from "@phosphor-icons/react";
+
 function Home() {
-    return (
-        <>
-            <div className="bg-red-500 flex justify-center">
-                <div className='container grid grid-cols-2 text-white '>
-                    <div className="flex flex-col gap-4 items-center justify-center py-4">
-                        <h2 className='text-8xl dark:bg-gray-800'>
-                            LOJA DE GAMES DO FUTURO!
+  return (
+    <div className="min-h-screen bg-gray-100 flex flex-col items-center py-10">
+      <h1 className="text-3xl font-bold mb-8 flex items-center gap-2 text-blue-700">
+        <House size={28} weight="fill" /> Bem-vindo à Loja Games
+      </h1>
 
-                        </h2>
-                        <p className='text-100xl font-bold dark:bg-gray-800'>
-                            SEUS DESEJOS SÃO UMA ORDEM!
-                        </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl w-full px-6">
+        {/* Card Categorias */}
+        <Link
+          to="/categorias"
+          className="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center justify-center hover:shadow-xl hover:scale-105 transition transform"
+        >
+          <Tag size={48} weight="bold" className="text-blue-600 mb-3" />
+          <h2 className="text-xl font-semibold text-gray-800">Categorias</h2>
+          <p className="text-gray-600 text-center mt-2">
+            Gerencie as categorias de jogos disponíveis.
+          </p>
+        </Link>
 
-                    </div>
-
-                    <div className="flex space-around">
-                        <img
-                            src="https://ik.imagekit.io/celefs8jt/Superman_Vol_5_1.jpg?updatedAt=1757424167575"
-                            alt="Superman"
-                            className='w-2/3'
-                        />
-                    </div>
-
-
-
-                    <div className="flex center aspect-3/2">
-                        <img
-                            src="https://ik.imagekit.io/celefs8jt/going-to-a-local-comic-shop-today-never-read-a-superman-v0-xwfe8qsqskhb1.webp?updatedAt=1757424178397"
-                            
-                        />
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+        {/* Card Jogos */}
+        <Link
+          to="/jogos"
+          className="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center justify-center hover:shadow-xl hover:scale-105 transition transform"
+        >
+          <GameController size={48} weight="bold" className="text-purple-600 mb-3" />
+          <h2 className="text-xl font-semibold text-gray-800">Jogos</h2>
+          <p className="text-gray-600 text-center mt-2">
+            Visualize e gerencie os jogos cadastrados.
+          </p>
+        </Link>
+      </div>
+    </div>
+  );
 }
 
-export default Home
+export default Home;
