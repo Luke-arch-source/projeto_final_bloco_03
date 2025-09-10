@@ -23,14 +23,26 @@ function FormCategoria() {
     setCategoria({ ...categoria, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (id) {
-      atualizar("/categorias", categoria, navigate);
-    } else {
-      cadastrar("/categorias", categoria, navigate);
-    }
-  }
+//   function handleSubmit(e: FormEvent<HTMLFormElement>) {
+//   e.preventDefault();
+//   const novaCategoria = { ...categoria };
+//   delete (novaCategoria as any).id; // remove o id antes de enviar
+//   if (id) {
+//     atualizar("/categorias", categoria, navigate);
+//   } else {
+//     cadastrar("/categorias", novaCategoria, navigate);
+//   }
+//   }
+    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (id) {
+            atualizar("/categorias", categoria, navigate);
+        } else {
+            cadastrar("/categorias", categoria, navigate);
+        }
+   }
+
+
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4">

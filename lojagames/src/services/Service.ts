@@ -20,8 +20,7 @@ export async function listarPorId(url: string, setDados: Function) {
 export async function cadastrar(url: string, dados: any, navigate: Function) {
   try {
     await api.post(url, dados);
-
-    // Redireciona para a rota correta no frontend
+    // Redireciona corretamente para a listagem no FRONTEND
     if (url.includes("categorias")) {
       navigate("/categorias");
     } else if (url.includes("jogos")) {
@@ -36,8 +35,7 @@ export async function cadastrar(url: string, dados: any, navigate: Function) {
 export async function atualizar(url: string, dados: any, navigate: Function) {
   try {
     await api.put(url, dados);
-
-    // Redireciona para a rota correta no frontend
+    // Redireciona corretamente para a listagem no FRONTEND
     if (url.includes("categorias")) {
       navigate("/categorias");
     } else if (url.includes("jogos")) {
